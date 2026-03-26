@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos Físicos y Equipos: Ecografía y Ultrasonidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #f9f8f6;
+    --bg-table: #ffffff;
+    --text-main: #0d0d0d;
+    --accent-dark: #1a3a5c;
+    --accent-medium: #2e6da4;
+    --accent-gold: #c49a3c;
+    --accent-light: #d6e8f7;
+    --highlight: #ffd54f;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; width: 100%; height: 85px;
+    background: var(--bg-table);
+    display: flex; align-items: center; padding: 0 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000;
+  }
+  .header-icon { width: 40px; height: 40px; margin-right: 15px; fill: var(--accent-dark); }
+  .header-text h1 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--accent-dark); margin: 0; line-height: 1.2;}
+  .header-text p { font-size: 0.85rem; color: var(--accent-medium); font-weight: 500; margin: 0;}
+  
+  /* Navigation */
+  nav {
+    position: sticky; top: 85px;
+    background: rgba(249, 248, 246, 0.85); backdrop-filter: blur(10px);
+    z-index: 900; padding: 15px 5%;
+    display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    padding: 8px 16px; border-radius: 20px;
+    background: var(--bg-table); color: var(--accent-dark);
+    font-size: 0.9rem; font-weight: 500; white-space: nowrap;
+    text-decoration: none; border: 1px solid rgba(26,58,92,0.2);
+    transition: all 0.3s ease;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--accent-dark); color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(26,58,92,0.2);
+  }
+
+  /* Hero */
+  .hero {
+    margin-top: calc(85px + 70px);
+    padding: 60px 5%; margin-bottom: 40px;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent-medium)),
+                radial-gradient(rgba(255,255,255,0.1) 2px, transparent 2px);
+    background-size: cover, 20px 20px;
+    color: white; border-radius: 12px; margin-inline: 5%;
+    text-align: center;
+  }
+  .hero h2 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 15px; }
+
+  /* Callout */
+  .callout {
+    background: var(--accent-light); border-left: 4px solid var(--accent-medium);
+    border-radius: 0 8px 8px 0; padding: 20px; margin: 0 5% 40px;
+    font-size: 1.1rem; color: var(--accent-dark);
+  }
+
+  /* Main container & Sections */
+  main { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+  section { margin-bottom: 60px; opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s forwards; scroll-margin-top: 160px; }
+  section h2 { font-family: var(--font-heading); font-size: 2rem; color: var(--accent-dark); margin-bottom: 10px; border-bottom: 2px solid var(--accent-gold); padding-bottom: 5px; display: inline-block;}
+  .section-intro { margin-bottom: 20px; font-size: 1.1rem; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  /* Search */
+  .search-container { margin: 0 5% 30px; position: relative; }
+  .search-input { width: 100%; max-width: 600px; padding: 12px 20px; border-radius: 25px; border: 2px solid var(--accent-light); font-size: 1rem; outline: none; transition: border-color 0.3s; font-family: var(--font-body); }
+  .search-input:focus { border-color: var(--accent-medium); }
+  .search-counter { position: absolute; right: calc(100% - 600px + 15px); top: 12px; font-size: 0.9rem; color: var(--accent-medium); }
+  @media(max-width: 680px) { .search-counter { right: 15px; } }
+  mark { background-color: var(--highlight); color: var(--text-main); padding: 0 2px; border-radius: 2px;}
+
+  /* Tables */
+  .table-responsive { overflow-x: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  table { width: 100%; min-width: 600px; border-collapse: collapse; background: var(--bg-table); text-align: left; }
+  th, td { padding: 15px; border-bottom: 1px solid #eee; }
+  th { background: var(--accent-dark); color: white; font-weight: 500; position: sticky; top: 0; }
+  
+  .expandable { cursor: pointer; transition: background 0.2s; }
+  .expandable:hover { background: var(--accent-light); }
+  .expandable.active { background: var(--accent-light); }
+  .expand-icon { float: right; color: var(--accent-medium); transition: transform 0.3s; }
+  .expandable.active .expand-icon { transform: rotate(90deg); }
+  
+  .detail-row { display: none; background: #fafaf9; }
+  .detail-row.open { display: table-row; }
+  .detail-content { font-family: var(--font-mono); font-size: 0.9rem; color: #444; padding: 15px; border-left: 3px solid var(--accent-medium); }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; }
+  .badge.verde { background: #e6f4ea; color: #1e8e3e; }
+  .badge.azul { background: #e8f0fe; color: #1a73e8; }
+  .badge.dorado { background: #fef0d8; color: #b07c22; }
+  .badge.purpura { background: #f0e8ff; color: #5b21b6; }
+  .badge.oscuro { background: #333; color: white; }
+  .badge.blanco { background: #fff; color: #333; border: 1px solid #ccc; }
+
+  /* Tooltips */
+  .has-tooltip { position: relative; border-bottom: 1px dashed var(--accent-dark); cursor: help; }
+  .tooltip-text {
+    visibility: hidden; opacity: 0; max-width: 200px; width: max-content;
+    background-color: var(--text-main); color: #fff; text-align: center;
+    border-radius: 6px; padding: 8px; position: absolute; z-index: 1;
+    bottom: 125%; left: 50%; transform: translateX(-50%); font-size: 0.85rem;
+    transition: opacity 0.3s; font-family: var(--font-body); line-height: 1.3;
+  }
+  .tooltip-text::after {
+    content: ""; position: absolute; top: 100%; left: 50%;
+    margin-left: -5px; border-width: 5px; border-style: solid;
+    border-color: var(--text-main) transparent transparent transparent;
+  }
+  .has-tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+  /* Visual Bars */
+  .freq-bar-container { width: 100%; background: #eee; border-radius: 10px; height: 24px; margin-top: 10px; position: relative; overflow: hidden; }
+  .freq-bar { height: 100%; width: 0; transition: width 0.8s ease-out; display: flex; align-items: center; padding-left: 10px; font-size: 0.8rem; color: white; font-weight: bold; white-space: nowrap; }
+  .bar-alta { background: linear-gradient(90deg, #1e8e3e, #1a73e8); }
+  .bar-baja { background: linear-gradient(90deg, #c49a3c, #e65100); }
+
+  /* Ecogenicity block */
+  .eco-scale { margin: 20px 0 30px; }
+  .eco-gradient { height: 40px; border-radius: 8px; background: linear-gradient(to right, #000 0%, #333 33%, #999 66%, #fff 100%); border: 1px solid #ccc; margin-bottom: 10px; }
+  .eco-labels { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: bold; color: var(--accent-dark); }
+  .eco-labels span { text-align: center; flex: 1; }
+
+  /* Footer */
+  footer { background: var(--text-main); color: white; text-align: center; padding: 40px 5%; margin-top: 60px; }
+  .footer-divider { width: 50px; height: 3px; background: var(--accent-gold); margin: 20px auto; }
+  footer a { color: var(--accent-gold); text-decoration: none; font-weight: bold; }
+  footer a:hover { text-decoration: underline; }
+  
+  @media(max-width: 640px) {
+    header { padding: 0 15px; }
+    .hero { margin-inline: 15px; padding: 40px 15px; }
+    main { padding: 0 15px; }
+    .callout { margin: 0 15px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="header-icon" viewBox="0 0 24 24">
+    <path d="M4 12c0-4.418 3.582-8 8-8s8 3.582 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M8 12c0-2.209 1.791-4 4-4s4 1.791 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    <path d="M12 22v-3M8 20.5l1.5-2.5M16 20.5l-1.5-2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div class="header-text">
+    <h1>Fundamentos Físicos y Equipos</h1>
+    <p>Ecografía y Ultrasonidos · Módulo Didáctico</p>
+  </div>
+</header>
+
+<nav id="navbar">
+  <a href="#sec01" class="nav-pill" data-target="sec01">01. Fundamentos Físicos</a>
+  <a href="#sec02" class="nav-pill" data-target="sec02">02. Interacción Materia</a>
+  <a href="#sec03" class="nav-pill" data-target="sec03">03. Transductores</a>
+  <a href="#sec04" class="nav-pill" data-target="sec04">04. Tipos de Sonda</a>
+  <a href="#sec05" class="nav-pill" data-target="sec05">05. Parámetros Consola</a>
+  <a href="#sec06" class="nav-pill" data-target="sec06">06. Modos de Imagen</a>
+  <a href="#sec07" class="nav-pill" data-target="sec07">07. Ecogenicidad</a>
+</nav>
+
+<div class="hero">
+  <h2>Ecografía y Ultrasonidos</h2>
+  <p>Explora los principios físicos, transductores y modos de imagen en el diagnóstico ultrasónico.</p>
+</div>
+
+<div class="callout">
+  🔊 <strong>Principio básico:</strong> La ecografía utiliza ondas mecánicas longitudinales que requieren un medio elástico para propagarse. La velocidad del sonido en tejidos blandos es constante a 1540 m/s.
+</div>
+
+<div class="search-container">
+  <input type="text" id="searchInput" class="search-input" placeholder="Buscar términos como Doppler, impedancia, TGC, piezoeléctrico…">
+  <div class="search-counter" id="searchCounter"></div>
+</div>
+
+<main>
+
+  <section id="sec01" style="animation-delay: 0.05s;">
+    <h2>〰️ Fundamentos Físicos y Propiedades del Sonido</h2>
+    <p class="section-intro">La ecografía utiliza ondas mecánicas longitudinales que requieren un medio elástico para propagarse.</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Propiedad / Concepto</th>
+            <th>Definición Física</th>
+            <th>Impacto en la Exploración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Frecuencia (<span class="has-tooltip">f<span class="tooltip-text">f: Frecuencia (Hz)</span></span>)</strong><span class="expand-icon">▸</span></td>
+            <td>Número de ciclos por segundo (Hertz)</td>
+            <td>
+              Alta f → mejor resolución, menor penetración.<br>Baja f → mayor penetración, menor resolución.
+              <div class="freq-bar-container"><div class="freq-bar bar-alta" data-width="85">7,5–15 MHz · Alta resolución</div></div>
+              <div class="freq-bar-container"><div class="freq-bar bar-baja" data-width="35">2–5 MHz · Alta penetración</div></div>
+            </td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Rango diagnóstico: 2–15 MHz. Por encima de 20 Hz (inaudible para el oído humano). A mayor frecuencia, mayor atenuación por cm de tejido, limitando la profundidad útil. Fórmula: c = f × λ</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Longitud de Onda (<span class="has-tooltip">λ<span class="tooltip-text">λ: Longitud de Onda</span></span>)</strong><span class="expand-icon">▸</span></td>
+            <td>Distancia entre dos puntos idénticos de la onda</td>
+            <td>Determina la resolución axial del equipo: menor λ → mayor resolución</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Relación directa con la frecuencia: λ = c / f. A 5 MHz en tejido blando: λ ≈ 0,31 mm. La resolución axial teórica ≈ λ/2. Por ello las sondas de alta frecuencia discriminan estructuras más pequeñas.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Velocidad de Propagación (c)</strong><span class="expand-icon">▸</span></td>
+            <td>Velocidad del sonido en el medio</td>
+            <td>En tejidos blandos es constante a 1540 m/s. El equipo usa este valor para calcular distancias</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Varía según el medio: aire ≈ 330 m/s; agua ≈ 1480 m/s; hueso ≈ 3500 m/s. El ecógrafo asume siempre 1540 m/s → si la velocidad real difiere, se producen artefactos de localización.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Impedancia Acústica (<span class="has-tooltip">Z<span class="tooltip-text">Z: Impedancia (Rayls)</span></span>)</strong><span class="expand-icon">▸</span></td>
+            <td>Resistencia de un medio al paso del sonido (Z = densidad × velocidad)</td>
+            <td>La diferencia de Z entre tejidos determina cuánto sonido se refleja (eco) en cada interfase</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Z = ρ × c (kg/m²·s o Rayls). Diferencia grande de Z → gran reflexión (ej. tejido-hueso, tejido-aire). Diferencia pequeña → gran transmisión. Por eso se usa gel ecográfico: elimina la interfase aire-piel, que reflejaría casi el 100% del sonido.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec02" style="animation-delay: 0.12s;">
+    <h2>🌊 Interacción del Ultrasonido con la Materia</h2>
+    <p class="section-intro">Cuando la onda incide en los tejidos, su energía se modifica mediante distintos procesos físicos.</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Fenómeno</th>
+            <th>Descripción del Proceso</th>
+            <th>Efecto en la Imagen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Reflexión</strong><span class="expand-icon">▸</span></td>
+            <td>La onda choca con una interfase y vuelve al transductor</td>
+            <td>Genera los ecos que forman la imagen. Depende del ángulo de incidencia (incidencia perpendicular → máxima reflexión)</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La reflexión especular ocurre en superficies lisas grandes (diafragma, pared vesical). Es directamente dependiente del ángulo: si el haz no incide perpendicularmente, el eco no retorna al transductor → estructura no visible (artefacto de anisotropía).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Refracción</strong><span class="expand-icon">▸</span></td>
+            <td>Cambio de dirección de la onda al pasar de un medio a otro con distinta velocidad</td>
+            <td>Puede causar errores de localización de las estructuras (artefactos de duplicación o desplazamiento)</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Sigue la Ley de Snell: sin θ₁/sin θ₂ = c₁/c₂. Es la causa del artefacto de 'fantasma lateral' en estructuras redondeadas (quistes, vasos). No aporta información diagnóstica útil.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Dispersión (Scattering)</strong><span class="expand-icon">▸</span></td>
+            <td>Reflexión en múltiples direcciones por interfaces menores que la longitud de onda</td>
+            <td>Responsable del parénquima granulado típico de los órganos (textura del hígado, bazo, riñón)</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Ocurre cuando el tamaño del reflector es menor que λ. Los reflectores pequeños (eritrocitos, parénquima) dispersan en todas direcciones → parte del sonido regresa al transductor independientemente del ángulo. Base del efecto Doppler en sangre.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Absorción</strong><span class="expand-icon">▸</span></td>
+            <td>Transformación de energía acústica en calor por fricción molecular</td>
+            <td>Principal causa de la atenuación del haz en profundidad. Aumenta con la frecuencia</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La atenuación en tejido blando ≈ 0,5 dB/cm/MHz. A 5 MHz y 10 cm de profundidad: atenuación total ≈ 50 dB (ida + vuelta). El TGC del equipo compensa esta pérdida amplificando los ecos tardíos.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec03" style="animation-delay: 0.19s;">
+    <h2>🔧 Componentes del Equipo y Transductores</h2>
+    <p class="section-intro">El transductor es el elemento clave, funcionando mediante el efecto piezoeléctrico: conversión de energía eléctrica en mecánica y viceversa.</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Función Específica</th>
+            <th>Detalles Técnicos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Cristal Piezoeléctrico</strong><span class="expand-icon">▸</span></td>
+            <td>Genera y recibe los ultrasonidos</td>
+            <td>Material cerámico (<span class="has-tooltip">PZT<span class="tooltip-text">PZT: Titanato Zirconato de Plomo</span></span>) que vibra al recibir voltaje eléctrico pulsado</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El efecto piezoeléctrico directo: presión mecánica → señal eléctrica (recepción). Efecto inverso: voltaje → vibración mecánica (emisión). El cristal opera en modo pulso-eco: emite durante ~1% del tiempo y escucha el 99% restante.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Capa de Adaptación (Matching Layer)</strong><span class="expand-icon">▸</span></td>
+            <td>Minimiza la diferencia de impedancia entre el cristal y la piel</td>
+            <td>Permite que el sonido pase del cristal a la piel sin reflejarse totalmente. Grosor = λ/4</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Sin capa de adaptación, la diferencia de Z entre PZT (~30 MRayls) y tejido blando (~1,5 MRayls) reflejaría >80% de la energía. La capa de λ/4 actúa como 'transformador acústico', maximizando la transmisión. Habitualmente en materiales epoxi cargados.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Material de Amortiguación (Backing)</strong><span class="expand-icon">▸</span></td>
+            <td>Acorta la duración del pulso absorbiendo las vibraciones residuales del cristal</td>
+            <td>Mejora la resolución axial al evitar el 'timbre' o reverbación del cristal tras cada pulso</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Sin backing, el cristal seguiría vibrando varios ciclos tras el impulso eléctrico → pulso largo → mala resolución axial. El backing absorbe estas oscilaciones a costa de reducir la sensibilidad. Compromiso entre resolución y penetración.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Unidad de Procesamiento</strong><span class="expand-icon">▸</span></td>
+            <td>Analiza los ecos recibidos y construye la imagen digital</td>
+            <td>Calcula la distancia según el tiempo de ida y vuelta del eco: d = c × t / 2</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El procesamiento incluye: amplificación (TGC), conversión analógico-digital, detección de envolvente, compresión logarítmica (rango dinámico) y conversión de escán (scan converter) para mostrar la imagen en coordenadas cartesianas.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec04" style="animation-delay: 0.26s;">
+    <h2>📡 Tipos de Sondas (Transductores)</h2>
+    <p class="section-intro">Cada sonda se elige según la profundidad de la región a explorar y la forma del área de acceso.</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo de Sonda</th>
+            <th>Rango de Frecuencia</th>
+            <th>Forma del Haz / Aplicación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Lineal</strong><span class="expand-icon">▸</span></td>
+            <td>Alta: 7,5–15 MHz</td>
+            <td><span class="badge verde">Superficial</span> Haz rectangular. Ideal para estructuras superficiales: músculo, tendón, mama, tiroides, partes blandas</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El array lineal emite y recibe en línea recta, generando un campo de visión rectangular. Alta frecuencia → excelente resolución pero escasa penetración (<6 cm). Muy utilizada en musculoesquelético y vascular superficial (carótidas, safena).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Convex (Convexa)</strong><span class="expand-icon">▸</span></td>
+            <td>Baja: 2,5–5 MHz</td>
+            <td><span class="badge azul">Profunda</span> Haz en abanico curvo. Para estudios profundos: abdomen, obstetricia, ginecología, urología</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La curvatura de la huella amplía el campo de visión en profundidad (forma de abanico). Menor frecuencia → mayor penetración (hasta 20-25 cm). Estándar en ecografía abdominal de adultos. La variante 'microconvex' es más pequeña para neonatos.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Sectorial (Phased Array)</strong><span class="expand-icon">▸</span></td>
+            <td>Media-baja: 2–5 MHz</td>
+            <td><span class="badge dorado">Ventana acústica</span> Haz triangular con base pequeña. Para accesos difíciles: ecocardiografía, transcraneal, intercostal</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Todos los cristales emiten simultáneamente con retardos electrónicos que dirigen y enfocan el haz. Huella mínima → cabe entre costillas. Imprescindible en ecocardiografía. También usada en ecografía de urgencias (FAST).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Intracavitaria</strong><span class="expand-icon">▸</span></td>
+            <td>Alta: 5–7,5 MHz</td>
+            <td><span class="badge verde">Superficial</span> <span class="badge azul">Avanzada</span> Exploración endovaginal (ginecología, obst. 1er trim.) o endorrectal (próstata)</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Al introducirse en la cavidad, se elimina la interposición de tejido entre la sonda y el órgano → se puede usar alta frecuencia → máxima resolución. La sonda endovaginal visualiza útero y ovarios con detalle imposible por vía abdominal.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec05" style="animation-delay: 0.33s;">
+    <h2>🖥️ Parámetros de Control (Consola de Ecografía)</h2>
+    <p class="section-intro">Ajustes esenciales para optimizar la visualización de la imagen en tiempo real durante la exploración.</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Parámetro</th>
+            <th>Función / Controla</th>
+            <th>Efecto en la Imagen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Ganancia General</strong><span class="expand-icon">▸</span></td>
+            <td>Amplifica todos los ecos recibidos por igual en toda la imagen</td>
+            <td>Aumenta el brillo global. Demasiada ganancia → imagen 'nevada'; insuficiente → imagen oscura y sin detalle</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La ganancia amplifica la señal electrónica recibida, no el sonido emitido. No afecta a la dosis ni a la penetración. Debe ajustarse para que los tejidos blandos homogéneos aparezcan en gris medio y los líquidos en negro.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong><span class="has-tooltip">TGC<span class="tooltip-text">TGC: Time Gain Compensation</span></span></strong><span class="expand-icon">▸</span></td>
+            <td>Ganancia selectiva ajustable por profundidad mediante deslizadores</td>
+            <td>Compensa la atenuación natural del sonido en zonas profundas, equilibrando el brillo en toda la imagen</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El TGC aplica más amplificación a los ecos que tardan más en llegar (= proceden de mayor profundidad). En un ajuste correcto, estructuras similares deben tener la misma ecogenicidad a cualquier profundidad. Es la herramienta de ecualización del ecógrafo.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Foco (Focus)</strong><span class="expand-icon">▸</span></td>
+            <td>Estrecha el haz ultrasónico en una zona específica de profundidad</td>
+            <td>Mejora la resolución lateral en el área de interés. Colocar siempre al nivel de la estructura que se estudia</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El enfoque electrónico usa retardos en la emisión de cada cristal del array para hacer converger el haz en un punto. Múltiples focos simultáneos mejoran la resolución en todo el campo, pero reducen la tasa de fotogramas (frame rate).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Profundidad (Depth)</strong><span class="expand-icon">▸</span></td>
+            <td>Ajusta la escala de visualización (cm de tejido mostrados en pantalla)</td>
+            <td>Determina cuánto tejido vemos. Mayor profundidad → menor frame rate → imagen más lenta</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La profundidad máxima está limitada por el tiempo que tarda el eco en regresar (a 1540 m/s). A mayor profundidad, el equipo espera más tiempo → menos líneas por segundo → menor frame rate. Para órganos superficiales, reducir la profundidad al mínimo necesario.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Rango Dinámico</strong><span class="expand-icon">▸</span></td>
+            <td>Gestiona la escala de grises: amplitud de señal mínima y máxima que se representa</td>
+            <td>Bajo → imagen más contrastada (blanco/negro). Alto → más tonos de gris, imagen más suave</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El rango dinámico en ecografía abarca ~100 dB. Se comprime logarítmicamente para adaptarlo a la pantalla (~40-60 dB). Rango bajo: útil para destacar estructuras muy ecogénicas (cálculos). Rango alto: útil para parénquimas con pequeñas diferencias de ecogenicidad.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec06" style="animation-delay: 0.40s;">
+    <h2>📺 Modos de Imagen y Doppler</h2>
+    <p class="section-intro">El ecógrafo ofrece diferentes modos de representación según la información clínica que se necesita obtener.</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Modo</th>
+            <th>Descripción</th>
+            <th>Uso Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Modo B (Brightness)</strong><span class="expand-icon">▸</span></td>
+            <td>Escala de grises bidimensional en tiempo real. Cada eco → punto de brillo proporcional a su amplitud</td>
+            <td>Anatomía morfológica estándar. Es el modo base de toda exploración ecográfica</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">B-mode genera la imagen 2D convencional. La posición del punto en pantalla = profundidad del reflector. El brillo del punto = intensidad del eco. El barrido electrónico del haz construye el plano completo a 20-60 imágenes/segundo.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Modo M (Motion)</strong><span class="expand-icon">▸</span></td>
+            <td>Representación del movimiento de las estructuras frente al tiempo a lo largo de una línea de exploración</td>
+            <td>Evaluación de válvulas cardíacas (apertura, cierre, excursión), frecuencia cardíaca fetal</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">El modo M 'desenrolla' en el tiempo una única línea del modo B. El eje X = tiempo; el eje Y = profundidad. Resolución temporal muy alta → detecta movimientos rápidos (valvas cardíacas a >100 ciclos/min) que el B-mode no puede congelar con nitidez.</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong><span class="badge purpura">Doppler Color</span></strong><span class="expand-icon">▸</span></td>
+            <td>Codifica el movimiento del flujo sanguíneo en color superpuesto al modo B</td>
+            <td>Detecta presencia y dirección del flujo: rojo = se acerca al transductor; azul = se aleja</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Basado en el efecto Doppler: Δf = 2 × f₀ × v × cos θ / c. El color representa la velocidad media en cada vóxel, no la dirección absoluta del flujo. El ángulo θ entre el haz y el flujo debe ser <60° para mediciones fiables. Artefacto principal: aliasing (inversión de color a alta velocidad).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong><span class="badge purpura">Doppler Espectral</span> (<span class="has-tooltip">PW<span class="tooltip-text">PW: Pulsed Wave</span></span> / <span class="has-tooltip">CW<span class="tooltip-text">CW: Continuous Wave</span></span>)</strong><span class="expand-icon">▸</span></td>
+            <td>Representa la velocidad del flujo en un gráfico velocidad-tiempo (espectrograma)</td>
+            <td>Cuantificación de velocidades pico, velocidades medias, índices de resistencia y pulsatilidad vasculares</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">PW (Pulsed Wave): muestra flujo de un punto concreto (volumen muestra). Limitación: aliasing si v > Nyquist. CW (Continuous Wave): sin límite de velocidad, pero no localiza. Índice de resistencia (<span class="has-tooltip">IR<span class="tooltip-text">IR: Indice de Resistencia</span></span>) = (Vs - Vd) / Vs. Normal renal: IR < 0,70.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec07" style="animation-delay: 0.47s;">
+    <h2>🔲 Terminología y Ecogenicidad</h2>
+    <p class="section-intro">Describe cómo se ven las estructuras en relación con su entorno. Es el lenguaje descriptivo fundamental del informe ecográfico.</p>
+
+    <div class="eco-scale">
+      <div class="eco-gradient"></div>
+      <div class="eco-labels">
+        <span>Anecogénico</span>
+        <span>Hipecogénico</span>
+        <span>Isocogénico</span>
+        <span>Hiperecogénico</span>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Término</th>
+            <th>Apariencia en Pantalla</th>
+            <th>Ejemplo de Estructura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="expandable">
+            <td><strong>Anecogénico</strong><span class="expand-icon">▸</span></td>
+            <td><span class="badge oscuro">■ Negro</span> Negro total (sin ecos)</td>
+            <td>Líquidos puros: quistes simples, orina, bilis, sangre, líquido amniótico</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La ausencia de ecos indica que el sonido atraviesa el medio sin reflejarse (o casi). Característica de los líquidos puros. Asociado al artefacto de refuerzo posterior (aumento de brillo detrás de la estructura → confirma contenido líquido).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Hipecogénico</strong><span class="expand-icon">▸</span></td>
+            <td><span class="badge" style="background:#555; color:white;">■ Gris oscuro</span> Gris oscuro (pocos ecos)</td>
+            <td>Músculos, algunos tumores sólidos, hematomas subagudos</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">Indica tejido con pocos reflectores o con reflectores de baja impedancia relativa. Los tumores malignos tienden a ser hipecogénicos respecto al parénquima adyacente, aunque hay gran variabilidad. El músculo esquelético en reposo es típicamente hipecogénico con líneas hiperecogénicas (fascias).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Isocogénico</strong><span class="expand-icon">▸</span></td>
+            <td>Igual ecogenicidad que el tejido vecino</td>
+            <td>Nódulos en parénquimas similares, algunas metástasis isodensas, hígado graso difuso</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La isocogenicidad dificulta la detección ecográfica: la lesión se 'camufla' con el parénquima circundante. En estos casos el Doppler color puede revelar la lesión por su vascularización diferente, o puede detectarse por efecto de masa (distorsión de la arquitectura).</div></td></tr>
+
+          <tr class="expandable">
+            <td><strong>Hiperecogénico</strong><span class="expand-icon">▸</span></td>
+            <td><span class="badge blanco">■ Blanco</span> Blanco brillante (muchos ecos de alta amplitud)</td>
+            <td>Hueso, grasa, aire, tejido fibroso, cálculos biliares/renales</td>
+          </tr>
+          <tr class="detail-row"><td colspan="3"><div class="detail-content">La alta reflectividad puede deberse a diferencia de impedancia acústica (hueso, aire) o a múltiples reflectores pequeños (tejido fibroso, grasa). Los cálculos son hiperecogénicos + sombra acústica posterior (artefacto diagnóstico clave).</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg width="40" height="40" viewBox="0 0 24 24" style="fill: var(--accent-gold); margin-bottom: 10px;">
+    <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/>
+  </svg>
+  <div class="footer-divider"></div>
+  <p>Contenido didáctico creado por V. López · <a href="https://sanidadedtech.es/" target="_blank">@sanidadedtech</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Expandable Rows
+  const expandableRows = document.querySelectorAll('.expandable');
+  expandableRows.forEach(row => {
+    row.addEventListener('click', () => {
+      const detailRow = row.nextElementSibling;
+      if(detailRow && detailRow.classList.contains('detail-row')) {
+        const isOpen = detailRow.classList.contains('open');
+        row.classList.toggle('active', !isOpen);
+        detailRow.classList.toggle('open', !isOpen);
+      }
+    });
+  });
+
+  // Active Navigation with Intersection Observer
+  const sections = document.querySelectorAll('section');
+  const navPills = document.querySelectorAll('.nav-pill');
+  
+  const observerOptions = {
+    rootMargin: '-50% 0px -50% 0px'
+  };
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navPills.forEach(pill => {
+          pill.classList.toggle('active', pill.dataset.target === entry.target.id);
+          if (pill.dataset.target === entry.target.id) {
+             pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest'});
+          }
+        });
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(sec => navObserver.observe(sec));
+
+  // Animaciones Scroll (Barras de frecuencia)
+  const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.freq-bar');
+        bars.forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        animObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const sec01 = document.getElementById('sec01');
+  if(sec01) animObserver.observe(sec01);
+
+  // Search Functionality
+  const searchInput = document.getElementById('searchInput');
+  const searchCounter = document.getElementById('searchCounter');
+  const cellCache = new Map();
+  let cellIdCounter = 0;
+
+  // Cache original HTML
+  document.querySelectorAll('td, .detail-content').forEach(el => {
+    const id = 'cell-' + cellIdCounter++;
+    el.setAttribute('data-cell-id', id);
+    cellCache.set(id, el.innerHTML);
+  });
+
+  function clearHighlights() {
+    document.querySelectorAll('[data-cell-id]').forEach(el => {
+      const id = el.getAttribute('data-cell-id');
+      if (cellCache.has(id)) {
+        el.innerHTML = cellCache.get(id);
+      }
+    });
+  }
+
+  function highlightNode(node, regex) {
+    if (node.nodeType === 3) { // Text node
+      const match = node.data.match(regex);
+      if (match) {
+        const mark = document.createElement('mark');
+        const middle = node.splitText(match.index);
+        middle.splitText(match[0].length);
+        const middleClone = middle.cloneNode(true);
+        mark.appendChild(middleClone);
+        middle.parentNode.replaceChild(mark, middle);
+        return 1;
+      }
+    } else if (node.nodeType === 1 && node.childNodes && !/(script|style)/i.test(node.tagName)) {
+      let count = 0;
+      for (let i = 0; i < node.childNodes.length; i++) {
+        const n = node.childNodes[i];
+        const res = highlightNode(n, regex);
+        if (res > 0) {
+          count += res;
+          i += res; // Skip newly created nodes
+        }
+      }
+      return count;
+    }
+    return 0;
+  }
+
+  searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.trim();
+    clearHighlights();
+    
+    if (!term) {
+      document.querySelectorAll('.expandable, .detail-row').forEach(row => {
+        if(row.classList.contains('expandable')) row.style.display = '';
+        if(row.classList.contains('detail-row')) row.classList.remove('open');
+      });
+      document.querySelectorAll('.expandable').forEach(r => r.classList.remove('active'));
+      searchCounter.textContent = '';
+      return;
+    }
+
+    const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    let totalMatches = 0;
+
+    expandableRows.forEach(row => {
+      const detailRow = row.nextElementSibling;
+      let rowMatch = false;
+      let detailMatch = false;
+
+      // Search in main row
+      row.querySelectorAll('td').forEach(td => {
+        totalMatches += highlightNode(td, regex);
+        if(regex.test(td.textContent)) rowMatch = true;
+      });
+
+      // Search in detail row
+      if (detailRow && detailRow.classList.contains('detail-row')) {
+        detailRow.querySelectorAll('.detail-content').forEach(content => {
+          totalMatches += highlightNode(content, regex);
+          if(regex.test(content.textContent)) detailMatch = true;
+        });
+      }
+
+      if (rowMatch || detailMatch) {
+        row.style.display = '';
+        if (detailMatch) {
+          detailRow.classList.add('open');
+          row.classList.add('active');
+        } else {
+          detailRow.classList.remove('open');
+          row.classList.remove('active');
+        }
+      } else {
+        row.style.display = 'none';
+        if (detailRow) detailRow.classList.remove('open');
+        row.classList.remove('active');
+      }
+    });
+
+    searchCounter.textContent = totalMatches > 0 ? `${totalMatches} coincidencia${totalMatches > 1 ? 's' : ''}` : 'Sin coincidencias';
+  });
+
+});
+</script>
+</body>
+</html>
